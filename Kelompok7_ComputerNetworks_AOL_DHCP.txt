@@ -1,0 +1,42 @@
+en
+config t
+
+hostname dhcp-server
+
+int fa1/0
+ip add 192.168.0.1 255.255.248.0
+no shutdown
+
+int fa2/0
+ip add 192.168.8.1 255.255.248.0
+no shutdown
+
+int fa3/0
+ip add 192.168.16.1 255.255.248.0
+no shutdown
+
+exit
+
+do sh ip int br
+
+ip dhcp excluded-address 192.168.0.1
+ip dhcp excluded-address 192.168.8.1
+ip dhcp excluded-address 192.168.16.1
+
+ip dhcp pool 192.168.0.1
+network 192.168.0.0 255.255.248.0
+default-router 192.168.0.1
+dns-server 8.8.8.8
+exit
+
+ip dhcp pool 192.168.8.1
+network 192.168.8.0 255.255.248.0
+default-router 192.168.8.1
+dns-server 8.8.8.8
+exit
+
+ip dhcp pool 192.168.16.1
+network 192.168.16.0 255.255.248.0
+default-router 192.168.16.1
+dns-server 8.8.8.8
+exit
